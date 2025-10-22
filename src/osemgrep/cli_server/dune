@@ -1,0 +1,37 @@
+; OCaml implementation of the 'opengrep server' subcommand.
+;
+(library
+  (public_name semgrep.osemgrep_cli_server)
+  (name osemgrep_cli_server)
+  (wrapped false)
+  (libraries
+    cmdliner
+    logs
+    bos
+    commons
+    cohttp
+    cohttp-lwt-unix
+    lwt
+    lwt_ppx
+    yojson
+
+    semgrep_core
+    semgrep_targeting
+    lwt_platform
+
+    osemgrep_networking
+    osemgrep_core
+    osemgrep_configuring
+    osemgrep_reporting
+    osemgrep_cli_scan
+  )
+ (preprocess
+   (pps
+     ppx_profiling
+     ppx_deriving.show
+     ppx_deriving.eq
+     ppx_hash
+     lwt_ppx
+   )
+ )
+)
